@@ -1,0 +1,32 @@
+[importlinter]
+root_package = anypart
+
+[importlinter:contract:layers]
+name = Dependencies only go down, see CONTEXT.md
+type = layers
+containers = anypart
+exhaustive = True
+layers =
+    model
+    sync | aio
+    fileio
+    sansio
+    rules
+    errors
+
+[importlinter:contract:sansio]
+name = MIME formats may use shared outgoing primitives, never the other way
+type = layers
+containers = anypart.sansio
+layers =
+    mime.multipart
+    outgoing
+
+[importlinter:contract:rules]
+name = Rules: subtypes and charsets over escapes, header values and transfer encodings
+type = layers
+containers = anypart.rules
+exhaustive = True
+layers =
+    subtype | dialect
+    escape | headers | transfer
