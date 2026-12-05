@@ -1,4 +1,4 @@
-from anypart.sansio.mime.body.session import (
+from anypart.sansio.incoming.session import (
     NEED_DATA,
     Events,
     Lifetime,

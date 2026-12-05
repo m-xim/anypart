@@ -209,7 +209,7 @@ class Session(Generic[InfoT, EventT, PartT]):
             parent = parent.session._parent_part  # noqa: SLF001  # walk the enclosing sessions
 
     def receive(self, chunk: bytes | None) -> None:
-        """Give the parser another incoming chunk, or ``None`` to mark end of input."""
+        """Give the parser another body chunk, or ``None`` to mark end of input."""
         self.check_open()
         if self._finished:
             if chunk is None:

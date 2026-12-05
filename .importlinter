@@ -15,12 +15,12 @@ layers =
     errors
 
 [importlinter:contract:sansio]
-name = MIME formats may use shared outgoing primitives, never the other way
+name = MIME may use shared incoming and outgoing primitives
 type = layers
 containers = anypart.sansio
 layers =
-    mime.multipart
-    outgoing
+    mime
+    incoming | outgoing
 
 [importlinter:contract:rules]
 name = Rules: subtypes and charsets over escapes, header values and transfer encodings
