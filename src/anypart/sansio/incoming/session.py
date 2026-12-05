@@ -23,7 +23,7 @@ class Parser(Protocol[EventT]):
     def failed(self) -> bool: ...
 
     def feed(self, chunk: bytes) -> list[EventT]:
-        """Parse one more chunk and return the events recognized in it."""
+        """Parse a body chunk and return the events it completes."""
         ...
 
     def finish(self) -> None: ...
@@ -32,7 +32,7 @@ class Parser(Protocol[EventT]):
 
 
 class Events(Protocol[InfoOut_co, EventIn_contra]):
-    """Interpret one format-specific event as part start, data, or end."""
+    """Identify part starts, body data and part ends in parser events."""
 
     def part_info(self, event: EventIn_contra) -> tuple[bool, InfoOut_co | None]: ...
 
@@ -209,7 +209,7 @@ class Session(Generic[InfoT, EventT, PartT]):
             parent = parent.session._parent_part  # noqa: SLF001  # walk the enclosing sessions
 
     def receive(self, chunk: bytes | None) -> None:
-        """Give the parser another body chunk, or ``None`` to mark end of input."""
+        """Feed a body chunk to the parser, or pass ``None`` to mark end of input."""
         self.check_open()
         if self._finished:
             if chunk is None:
@@ -238,6 +238,7 @@ class Session(Generic[InfoT, EventT, PartT]):
         return None if self._finished else NEED_DATA
 
     def next_part(self) -> PartT | Step | None:
+        """Drain the current part, then return the next part, NEED_DATA, or None at end."""
         self.check_open()
         if self._current is not None:
             if self._current.skip() is NEED_DATA:
