@@ -39,7 +39,7 @@ bench = [
     "anypart[async,fast,model]",
     "aiohttp>=3.12,<4",
     "django>=5.2.19,<6.0.0",
-    "httpx>=0.28.1,<0.29.0",
+    "httpx>=0.28.1,<0.30.0",
     "pytest-codspeed>=5.0.4,<6.0.0",
     "python-multipart>=0.0.33,<0.0.34",
     "rich>=14.1,<15.0",
