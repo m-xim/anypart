@@ -48,7 +48,7 @@ bench = [
     "tornado>=6.6,<7.0",
     "urllib3>=2.8.0,<3.0.0",
     "werkzeug>=3.1.9,<4.0.0",
-    "zapros>=0.25,<0.26",
+    "zapros>=0.25,<0.28",
 ]
 dev = [
     "anypart[async,model,fast]",
